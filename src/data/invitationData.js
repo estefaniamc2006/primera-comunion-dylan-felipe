@@ -10,7 +10,7 @@ export const invitation = {
   envelope: {
     titulo: 'Has recibido una invitación especial',
     subtitulo: 'Con mucho cariño, te invitamos a descubrir este momento tan especial.',
-    cta: 'Pulsa para abrir',
+    cta: 'Haz clic en la cruz para abrir la invitación',
   },
 
   // Sección 1 · El protagonista
