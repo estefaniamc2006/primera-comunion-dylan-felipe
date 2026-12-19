@@ -1,3 +1,4 @@
+
 // =============================================================================
 // DATOS DE LA INVITACIÓN
 // Todos los textos y datos del evento viven en este archivo.
@@ -29,7 +30,7 @@ export const invitation = {
   invitacion: {
     titulo: 'Una invitación desde el corazón',
     texto:
-      'Con mucha alegría quiero compartir contigo uno de los momentos más especiales de mi vida. Acompáñame a celebrar mi encuentro con Jesús y a guardar este día en mi corazón para siempre.',
+      'Con mucho cariño deseo compartir contigo uno de los momentos más especiales de mi vida. Que tu presencia haga de mi encuentro con Jesús un recuerdo inolvidable, lleno de fe y amor.',
     ilustracion: {
       src: '/images/characters/nino-angel.png',
       alt: 'Ilustración de un niño entregando un libro de oraciones a un ángel',
