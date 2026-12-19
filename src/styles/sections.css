@@ -203,13 +203,46 @@
   height: auto;
 }
 
+
 .sobre-indicacion {
-  margin: 1.6rem 0 0;
-  font-size: 0.85rem;
-  letter-spacing: 0.25em;
+  margin: 2rem 0 0;
+  padding: 13px 28px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--dorado-profundo);
-  min-height: 1.2em;
+  color: #805b20;
+  background: rgba(255, 250, 235, 0.88);
+  border: 1.5px solid rgba(174, 132, 57, 0.7);
+  border-radius: 40px;
+  min-height: 1.5em;
+  text-align: center;
+  text-shadow: 0 2px 5px rgba(151, 111, 45, 0.25);
+  box-shadow: 0 5px 18px rgba(126, 91, 37, 0.2);
+  animation: indicacionBrillo 1.8s ease-in-out infinite;
+}
+
+@keyframes indicacionBrillo {
+  0%, 100% {
+    opacity: 0.85;
+    transform: translateY(0) scale(1);
+    box-shadow: 0 5px 18px rgba(126, 91, 37, 0.2);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 8px 25px rgba(126, 91, 37, 0.35);
+  }
+}
+
+@media (max-width: 600px) {
+  .sobre-indicacion {
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    padding: 12px 20px;
+    margin-top: 1.6rem;
+  }
 }
 
 /* ---------- Contenedor común de las secciones ---------- */
