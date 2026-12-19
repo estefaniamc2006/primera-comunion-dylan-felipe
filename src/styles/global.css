@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Base global: variables, fondo, navegación y accesibilidad
+   ========================================================================== */
+
+:root {
+  --marfil: #fbf8f1;
+  --perla: #f6f4ef;
+  --dorado: #c9a961;
+  --dorado-suave: #e3cf9f;
+  --dorado-profundo: #a88642;
+  --gris-azulado: #6f7f96;
+  --tinta: #4f5d72;
+  --tinta-suave: #6b7a8f;
+  --cristal: rgba(255, 255, 255, 0.82);
+
+  --fuente-titulo: 'Great Vibes', cursive;
+  --fuente-texto: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--fuente-texto);
+  color: var(--tinta);
+  background: var(--perla);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 3px;
+}
+
+/* ---------- Fondo principal (imagen de referencia del diseño) ---------- */
+.app {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+/* Pantallas horizontales: versión de escritorio (la imagen se ve completa a la altura) */
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--perla) url('/images/background/fondo-escritorio.png') center top / cover no-repeat;
+}
+
+/* Velo blanco suave para mejorar la legibilidad sin tapar la textura */
+.fondo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Pantallas verticales (celular): versión vertical, sin estirarla */
+@media (max-aspect-ratio: 1/1) {
+  .fondo {
+    background-image: url('/images/background/fondo-movil.png');
+  }
+}
+
+/* ---------- Navegación entre secciones ---------- */
+.navegacion {
+  position: fixed;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(201, 169, 97, 0.45);
+  box-shadow: 0 10px 24px rgba(90, 110, 140, 0.18);
+  z-index: 10;
+}
+
+.nav-btn {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--dorado-profundo);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.nav-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.nav-puntos {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.punto {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.punto::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--dorado);
+  background: transparent;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.punto.activo::before {
+  background: var(--dorado);
+  transform: scale(1.2);
+}
+
+@media (max-width: 360px) {
+  .navegacion {
+    gap: 2px;
+  }
+  .punto {
+    width: 22px;
+  }
+}
+
+/* ---------- Respeto a la preferencia de reducción de animaciones ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .particulas {
+    display: none;
+  }
+}

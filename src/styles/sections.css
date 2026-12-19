@@ -1,0 +1,593 @@
+/* ==========================================================================
+   Sobre interactivo y secciones de la invitación
+   ========================================================================== */
+
+/* ---------- Partículas doradas (reutilizables) ---------- */
+.particulas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particula {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6d8 0%, var(--dorado) 70%);
+  box-shadow: 0 0 8px rgba(201, 169, 97, 0.7);
+}
+
+/* ---------- Sobre (pantalla inicial) ---------- */
+.sobre-pantalla {
+  min-height: 100dvh;
+}
+
+.escena-sobre {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.escena-sobre > :not(.particulas) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Bloque de bienvenida: separa el texto de las ilustraciones del fondo */
+.sobre-textos {
+  width: min(100%, 560px);
+  margin: 0 auto 2px;
+  padding: clamp(14px, 2.5vh, 22px) clamp(18px, 4vw, 30px);
+  border: 1px solid rgba(201, 169, 97, 0.30);
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84),
+    rgba(251, 248, 241, 0.76)
+  );
+  box-shadow: 0 10px 28px rgba(72, 84, 105, 0.09);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+.sobre-titulo {
+  max-width: 20ch;
+  margin: 0 auto 0.55rem;
+  font-size: clamp(1.75rem, 5.8vw, 2.55rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: 0.015em;
+  color: #40516b;
+  text-wrap: balance;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.sobre-texto {
+  max-width: 39ch;
+  margin: 0 auto;
+  font-size: clamp(1.08rem, 3.2vw, 1.3rem);
+  line-height: 1.48;
+  color: #56657b;
+  text-wrap: pretty;
+}
+
+@media (max-width: 600px) {
+  .sobre-textos {
+    width: min(100%, 500px);
+    padding: 15px 18px 16px;
+    border-radius: 18px;
+  }
+
+  .sobre-titulo {
+    max-width: 17ch;
+    font-size: clamp(1.65rem, 7vw, 2.15rem);
+    line-height: 1.18;
+  }
+
+  .sobre-texto {
+    max-width: 34ch;
+    font-size: clamp(1.02rem, 4.1vw, 1.18rem);
+    line-height: 1.48;
+  }
+}
+
+.sobre {
+  position: relative;
+  width: min(84vw, 400px);
+  aspect-ratio: 1.42;
+  margin-top: 28px;
+  perspective: 1200px;
+  cursor: pointer;
+  border-radius: 12px;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.sobre--sellando,
+.sobre--abriendo,
+.sobre--emergiendo {
+  cursor: default;
+}
+
+.sobre-cuerpo {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #fffdf8 0%, #efeade 100%);
+  box-shadow:
+    0 18px 40px rgba(80, 95, 120, 0.18),
+    inset 0 0 0 1px rgba(201, 169, 97, 0.35);
+}
+
+/* Tarjeta interior (z 2): oculta dentro hasta que el sobre se abre */
+.sobre-tarjeta {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 8%;
+  height: 84%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffffff, #fbf8f0);
+  border: 1px solid rgba(201, 169, 97, 0.4);
+  box-shadow: 0 6px 16px rgba(90, 110, 140, 0.12);
+  color: var(--dorado-profundo);
+}
+
+.tarjeta-cruz {
+  width: 34px;
+  height: auto;
+}
+
+.tarjeta-linea {
+  display: block;
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+}
+
+/* Parte delantera del sobre (z 3): forma de "V" en la base */
+.sobre-frente {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 10px;
+  background: linear-gradient(170deg, #fbf9f3 0%, #ebe5d6 100%);
+  clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 -2px 4px rgba(120, 130, 150, 0.12));
+}
+
+/* Solapa superior: gira sobre su borde superior */
+.sobre-solapa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 52%;
+  transform-origin: top center;
+  background: linear-gradient(180deg, #fffefb 0%, #ede7d8 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 10px 10px 0 0;
+}
+
+/* Sello central con cruz dorada */
+.sello {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f5e7bf 0%, var(--dorado) 60%, var(--dorado-profundo) 100%);
+  box-shadow: 0 6px 14px rgba(168, 134, 66, 0.35);
+  color: #fffaf0;
+}
+
+.sello-cruz {
+  width: 22px;
+  height: auto;
+}
+
+.sobre-indicacion {
+  margin: 1.6rem 0 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--dorado-profundo);
+  min-height: 1.2em;
+}
+
+/* ---------- Contenedor común de las secciones ---------- */
+.invitacion {
+  position: relative;
+  min-height: 100dvh;
+}
+
+.seccion {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px 120px;
+}
+
+.seccion-contenido {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  padding: clamp(24px, 5vw, 44px) clamp(20px, 5vw, 40px);
+  text-align: center;
+  background: var(--cristal);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border: 1px solid rgba(201, 169, 97, 0.45);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(90, 110, 140, 0.14);
+  overflow: hidden;
+}
+
+.seccion-contenido > :not(.particulas):not(.rayos) {
+  position: relative;
+  z-index: 1;
+}
+
+.titulo-seccion,
+.titulo-principal {
+  margin: 0 0 0.8rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: #4e5e76;
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+}
+
+.texto {
+  margin: 0 0 1rem;
+  font-size: clamp(1.1rem, 3.6vw, 1.3rem);
+  line-height: 1.7;
+}
+
+/* ---------- Sección 1 · Protagonista ---------- */
+.titulo-principal {
+  font-size: clamp(1.9rem, 6.4vw, 2.6rem);
+  margin-bottom: 1.4rem;
+}
+
+.marco-foto {
+  width: min(62vw, 250px);
+  aspect-ratio: 4 / 5;
+  margin: 0 auto 1.4rem;
+  padding: 8px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f7efd9 0%, var(--dorado) 40%, #fff8e6 60%, var(--dorado-profundo) 100%);
+  box-shadow: 0 12px 30px rgba(168, 134, 66, 0.25);
+}
+
+.marco-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  border-radius: 50%;
+}
+
+.nombre {
+  margin: 0 0 1rem;
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 8vw, 3.3rem);
+  line-height: 1.15;
+  color: #4e5e76;
+}
+
+.mensaje-destacado {
+  margin: 0;
+  font-style: italic;
+  font-size: clamp(1.05rem, 3.6vw, 1.25rem);
+  line-height: 1.65;
+  color: var(--tinta-suave);
+}
+
+/* ---------- Sección 2 · Invitación desde el corazón ---------- */
+.ilustracion {
+  width: min(78%, 280px);
+  height: auto;
+  margin: 0.4rem auto 0;
+  object-fit: contain;
+}
+
+/* Fondo blanco de la ilustración se funde con la tarjeta, sin recuadro visible */
+.ilustracion-fusion {
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Sección 3 · El gran día ---------- */
+.fecha {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0 auto 1.8rem;
+  padding: 18px 28px 16px;
+  border-top: 1px solid var(--dorado);
+  border-bottom: 1px solid var(--dorado);
+}
+
+.fecha-icono {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 4px;
+  color: var(--dorado-profundo);
+}
+
+.fecha-dia-semana {
+  font-size: 0.95rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dorado-profundo);
+}
+
+.fecha-numero {
+  font-size: clamp(3.6rem, 16vw, 5rem);
+  line-height: 1;
+  font-weight: 500;
+  color: #4e5e76;
+}
+
+.fecha-mes {
+  font-size: clamp(0.95rem, 3vw, 1.1rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.grid-eventos {
+  display: grid;
+  gap: 16px;
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .grid-eventos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tarjeta-evento {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(201, 169, 97, 0.4);
+}
+
+.evento-subtitulo {
+  margin: 0 0 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dorado-profundo);
+  text-align: center;
+}
+
+.dato {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 14px;
+}
+
+.dato-icono {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  color: var(--dorado-profundo);
+}
+
+.dato-etiqueta {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.dato-valor {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #4e5e76;
+  overflow-wrap: anywhere;
+}
+
+.dato-detalle {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* ---------- Sección 4 · Padres y padrinos ---------- */
+.bloque-familia {
+  margin: 0 0 1.4rem;
+}
+
+.bloque-familia h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--dorado-profundo);
+}
+
+.bloque-familia p {
+  margin: 0.15rem 0;
+  font-size: clamp(1.15rem, 4vw, 1.4rem);
+  overflow-wrap: anywhere;
+}
+
+.agradecimiento {
+  margin: 1.2rem 0 0;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(247, 239, 217, 0.75));
+  border: 1px solid rgba(201, 169, 97, 0.5);
+  font-style: italic;
+  font-size: clamp(1.05rem, 3.6vw, 1.25rem);
+  line-height: 1.6;
+}
+
+/* ---------- Sección 5 · Mensaje espiritual ---------- */
+.espiritual {
+  overflow: hidden;
+}
+
+.composicion {
+  position: relative;
+  width: min(80%, 330px);
+  margin: 0 auto 1rem;
+}
+
+.composicion-img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+/* Luz dorada detrás de la paloma (zona superior derecha de la composición) */
+.composicion-luz {
+  position: absolute;
+  left: 62%;
+  top: 20%;
+  width: 78%;
+  height: 52%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(255, 240, 200, 0.85) 0%, rgba(255, 240, 200, 0) 65%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.composicion .particulas {
+  z-index: 2;
+}
+
+.texto-espiritual {
+  margin: 0;
+  font-size: clamp(1.15rem, 3.8vw, 1.35rem);
+  line-height: 1.8;
+}
+
+/* ---------- Sección 6 · Cierre ---------- */
+.firma {
+  margin: 1rem 0 0;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  line-height: 1.2;
+  color: #4e5e76;
+}
+
+.boton-secundario {
+  margin-top: 1.4rem;
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--dorado);
+  background: transparent;
+  color: var(--dorado-profundo);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.boton-secundario:hover {
+  background: rgba(201, 169, 97, 0.1);
+}
+
+/* ---------- Transición de cruces (entre el sobre y la invitación) ---------- */
+.cruces-pantalla {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+}
+
+.transicion-cruces {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.75) 0%, rgba(246, 244, 239, 0.96) 70%);
+}
+
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(70vmin, 420px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 216, 0.95) 0%, rgba(227, 207, 159, 0.35) 40%, transparent 70%);
+  pointer-events: none;
+}
+
+.cruz-trayecto {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cruz-central {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(227, 207, 159, 0.95));
+  color: var(--dorado);
+}
+
+.cruz-animada {
+  color: var(--dorado);
+}
+
+.cruz-animada svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 5px rgba(227, 207, 159, 0.9));
+}
+
+/* Cruces lejanas: más suaves, dan sensación de profundidad */
+.cruz-lejana {
+  opacity: 0.6;
+}
+
+.cruz-lejana svg {
+  filter: blur(0.6px) drop-shadow(0 0 4px rgba(227, 207, 159, 0.7));
+}
+
+/* ---------- Ajustes para pantallas muy pequeñas (desde 320 px) ---------- */
+@media (max-width: 360px) {
+  .seccion {
+    padding: 20px 12px 116px;
+  }
+  .seccion-contenido {
+    border-radius: 22px;
+  }
+}
