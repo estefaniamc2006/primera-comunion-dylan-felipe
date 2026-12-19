@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
@@ -15,18 +16,45 @@ import Navigation from './components/Navigation/Navigation.jsx';
 const SECCIONES = [Hero, InvitationMessage, EventDetails, Family, SpiritualMessage, Closing];
 const EASE = [0.22, 1, 0.36, 1];
 
-// Fases: 'sobre' → 'cruces' (transición animada) → 'invitacion'
 export default function App() {
   const [fase, setFase] = useState('sobre');
   const [indice, setIndice] = useState(0);
   const [direccion, setDireccion] = useState(1);
+  const [musicaActiva, setMusicaActiva] = useState(false);
+
   const inicioTactil = useRef(null);
+  const audioRef = useRef(null);
   const reducir = useReducedMotion();
 
   const invitacionVisible = fase === 'invitacion';
   const total = SECCIONES.length;
   const Seccion = SECCIONES[indice];
   const desplazamiento = reducir ? 0 : 40;
+
+  const iniciarMusica = useCallback(async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    try {
+      await audio.play();
+      setMusicaActiva(true);
+    } catch (error) {
+      console.warn('No se pudo iniciar la música:', error);
+      setMusicaActiva(false);
+    }
+  }, []);
+
+  const alternarMusica = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (audio.paused) {
+      await iniciarMusica();
+    } else {
+      audio.pause();
+      setMusicaActiva(false);
+    }
+  };
 
   const irA = useCallback(
     (destino) => {
@@ -38,29 +66,33 @@ export default function App() {
     [indice, total]
   );
 
-  const alAbrirSobre = useCallback(() => setFase('cruces'), []);
+  const alAbrirSobre = useCallback(() => {
+    iniciarMusica();
+    setFase('cruces');
+  }, [iniciarMusica]);
+
   const alTerminarCruces = useCallback(() => setFase('invitacion'), []);
 
-  // Teclado: flechas izquierda/derecha (y Re Pág / Av Pág)
   useEffect(() => {
     if (!invitacionVisible) return undefined;
+
     const alPulsar = (e) => {
       if (e.key === 'ArrowRight' || e.key === 'PageDown') irA(indice + 1);
       if (e.key === 'ArrowLeft' || e.key === 'PageUp') irA(indice - 1);
     };
+
     window.addEventListener('keydown', alPulsar);
     return () => window.removeEventListener('keydown', alPulsar);
   }, [invitacionVisible, indice, irA]);
 
-  // Cada sección empieza desde arriba
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [indice]);
 
-  // Táctil: deslizar a izquierda/derecha para cambiar de sección
   const alIniciarTactil = (e) => {
     inicioTactil.current = e.touches[0].clientX;
   };
+
   const alTerminarTactil = (e) => {
     if (inicioTactil.current === null) return;
     const dx = e.changedTouches[0].clientX - inicioTactil.current;
@@ -77,6 +109,43 @@ export default function App() {
   return (
     <div className="app">
       <div className="fondo" aria-hidden="true" />
+
+      <audio
+        ref={audioRef}
+        src="/music/cancion-especial.mp3"
+        loop
+        preload="auto"
+        onPlay={() => setMusicaActiva(true)}
+        onPause={() => setMusicaActiva(false)}
+      />
+
+      {musicaActiva && (
+        <motion.button
+          type="button"
+          className="boton-musica"
+          onClick={alternarMusica}
+          aria-label="Pausar música"
+          title="Pausar música"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+        >
+          ♪
+        </motion.button>
+      )}
+
+      {!musicaActiva && fase !== 'sobre' && (
+        <motion.button
+          type="button"
+          className="boton-musica"
+          onClick={alternarMusica}
+          aria-label="Reproducir música"
+          title="Reproducir música"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+        >
+          ♫
+        </motion.button>
+      )}
 
       <AnimatePresence mode="wait">
         {fase === 'sobre' && (

@@ -63,7 +63,7 @@ export const invitation = {
   familia: {
     titulo: 'Con el amor de mi familia',
     padres: ['Sandra Janneth Moreno A.', 'Jamer Chaucanes Figueroa'],
-    padrinos: ['Lilian Figueroa y Lucio Chaucanes F.'],
+    padrinos: ['Lilian Figueroa y Lucio Chaucanes J.'],
     agradecimiento:
       '«Gracias por tomar mi mano y guiarme por el camino de la fe, la luz y el amor de Dios».',
   },
