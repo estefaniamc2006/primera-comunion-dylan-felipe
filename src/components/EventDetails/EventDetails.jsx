@@ -1,3 +1,4 @@
+
 import Reveal from '../AnimatedElements/Reveal.jsx';
 import { Calendario, Reloj, Iglesia, Recepcion } from './Icons.jsx';
 import { invitation } from '../../data/invitationData.js';
@@ -8,12 +9,10 @@ export default function EventDetails() {
 
   return (
     <div className="seccion-contenido">
-      <Reveal>
-        <h2 className="titulo-seccion">{evento.titulo}</h2>
-      </Reveal>
-
       <Reveal delay={0.15}>
-        <p className="texto">{evento.mensajeIntroductorio}</p>
+        <p className="texto">
+          Acompáñame a celebrar este encuentro de amor y fe que vivirá por siempre en mi alma.
+        </p>
       </Reveal>
 
       <Reveal delay={0.3}>
