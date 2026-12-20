@@ -11,7 +11,7 @@ export default function EventDetails() {
     <div className="seccion-contenido">
       <Reveal delay={0.15}>
         <p className="texto">
-          Acompáñame a celebrar este encuentro de amor y fe que vivirá por siempre en mi alma.
+          
         </p>
       </Reveal>
 
